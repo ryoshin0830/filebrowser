@@ -217,6 +217,7 @@ func printSettings(ser *settings.Server, set *settings.Settings, auther auth.Aut
 	fmt.Fprintf(w, "\tLog:\t%s\n", ser.Log)
 	fmt.Fprintf(w, "\tPort:\t%s\n", ser.Port)
 	fmt.Fprintf(w, "\tBase URL:\t%s\n", ser.BaseURL)
+	fmt.Fprintf(w, "\tDirect link base:\t%s\n", ser.DirectLinkBase)
 	fmt.Fprintf(w, "\tRoot:\t%s\n", ser.Root)
 	fmt.Fprintf(w, "\tSocket:\t%s\n", ser.Socket)
 	fmt.Fprintf(w, "\tAddress:\t%s\n", ser.Address)
@@ -290,8 +291,10 @@ func getSettings(flags *pflag.FlagSet, set *settings.Settings, ser *settings.Ser
 			ser.Root, err = flags.GetString(flag.Name)
 		case "socket":
 			ser.Socket, err = flags.GetString(flag.Name)
-		case "baseURL":
-			ser.BaseURL, err = flags.GetString(flag.Name)
+	case "baseURL":
+		ser.BaseURL, err = flags.GetString(flag.Name)
+	case "directLinkBase":
+		ser.DirectLinkBase, err = flags.GetString(flag.Name)
 		case "tokenExpirationTime":
 			ser.TokenExpirationTime, err = flags.GetString(flag.Name)
 		case "disableThumbnails":

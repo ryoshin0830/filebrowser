@@ -47,6 +47,7 @@ func (s *Settings) GetRules() []rules.Rule {
 type Server struct {
 	Root                  string `json:"root"`
 	BaseURL               string `json:"baseURL"`
+	DirectLinkBase        string `json:"directLinkBase"`
 	Socket                string `json:"socket"`
 	TLSKey                string `json:"tlsKey"`
 	TLSCert               string `json:"tlsCert"`
@@ -64,6 +65,7 @@ type Server struct {
 // Clean cleans any variables that might need cleaning.
 func (s *Server) Clean() {
 	s.BaseURL = strings.TrimSuffix(s.BaseURL, "/")
+	s.DirectLinkBase = strings.TrimSuffix(s.DirectLinkBase, "/")
 }
 
 func (s *Server) GetTokenExpirationTime(fallback time.Duration) time.Duration {
